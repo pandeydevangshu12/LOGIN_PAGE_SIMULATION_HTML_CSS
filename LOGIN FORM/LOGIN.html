@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOODIFY Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Montserrat', Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #0a1a2b, #001f4d); 
+    }
+    .fluid-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.13);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      padding: 2.5rem 2rem 2rem 2rem;
+      max-width: 350px;
+      width: 95vw;
+      min-width: 260px;
+      z-index: 2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+    }
+    .logo {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 1.2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e8bd51 0%, #0072ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px 0 rgba(0,195,255,0.18);
+    }
+    .logo span {
+      font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+      font-size: 2.2rem;
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px #00c6ff;
+    }
+    .glass-card h1 {
+      font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+      color: #fff;
+      font-size: 2.1rem;
+      margin: 0 0 1.5rem 0;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-shadow: 0 2px 8px #0072ff;
+    }
+    .input-box {
+      width: 100%;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .input-box label {
+      color: #e0e0e0;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .input-box input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+      transition: background 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+      font-family: 'Montserrat', Arial, sans-serif;
+      letter-spacing: 0.5px;
+    }
+    .input-box input:focus {
+      background: rgba(0,195,255,0.18);
+      box-shadow: 0 4px 16px 0 rgba(0,195,255,0.18);
+      outline: 2px solid #00c6ff;
+    }
+    .error-message {
+      color: #ff6a6a;
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+      display: none;
+    }
+    .options {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      font-size: 0.98rem;
+      color: #e0e0e0;
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .options input[type="checkbox"] {
+      margin-right: 6px;
+    }
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 16px 0 rgba(0,195,255,0.18);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+      transform: scale(1.04) translateY(-2px);
+      box-shadow: 0 8px 32px 0 rgba(0,195,255,0.18);
+    }
+    .glass-card p {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      color: #e0e0e0;
+    }
+    .glass-card p a {
+      color: #00c6ff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .light-blue-text {
+      color: #4fd3ff !important;
+    }
+    .glass-card p a:hover {
+      color: #fff;
+      text-shadow: 0 2px 8px #00c6ff;
+    }
+    @media (max-width: 900px) {
+      .glass-card {
+        max-width: 95vw;
+        padding: 2rem 1rem 1.5rem 1rem;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+      }
+      .glass-card h1 {
+        font-size: 1.5rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .glass-card {
+        max-width: 99vw;
+        min-width: 0;
+        padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+      }
+      .glass-card h1 {
+        font-size: 1.1rem;
+      }
+      .input-box input {
+        font-size: 1rem;
+        padding: 0.7rem 0.7rem;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 0.7rem;
+      }
+    }
+    @media (max-width: 400px) {
+      .glass-card {
+        padding: 0.5rem 0.1rem 0.5rem 0.1rem;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+      }
+      .glass-card h1 {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="fluid-bg">
+    <svg id="fluidSVG" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100vw;height:100vh;z-index:0;display:block;">
+      <defs>
+        <linearGradient id="fluidGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff9933"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#138808"/>
+        </linearGradient>
+      </defs>
+      <path id="fluidPath" fill="url(#fluidGradient)" fill-opacity="0.85">
+        <animate attributeName="d" dur="12s" repeatCount="indefinite"
+          values="M0,600 Q360,500 720,600 T1440,600 V900 H0Z;
+                  M0,600 Q360,700 720,600 T1440,600 V900 H0Z;
+                  M0,600 Q360,500 720,700 T1440,600 V900 H0Z;
+                  M0,600 Q360,600 720,500 T1440,600 V900 H0Z;
+                  M0,600 Q360,500 720,600 T1440,600 V900 H0Z"/>
+      </path>
+      <g id="chakra-group" style="transform-origin:720px 450px;">
+        <circle cx="720" cy="450" r="100" fill="none" stroke="#1a5dab" stroke-width="8" />
+        <!-- 24 spokes -->
+        <g id="chakra-spokes">
+          <!-- 24 lines, each rotated by 15deg -->
+          <g>
+            <line x1="720" y1="350" x2="720" y2="450" stroke="#1a5dab" stroke-width="4" />
+            <line x1="720" y1="450" x2="720" y2="550" stroke="#1a5dab" stroke-width="4" />
+          </g>
+          <g>
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(15 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(30 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(45 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(60 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(75 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(90 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(105 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(120 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(135 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(150 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(165 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(180 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(195 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(210 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(225 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(240 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(255 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(270 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(285 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(300 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(315 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(330 720 450)" />
+            <line x1="720" y1="350" x2="720" y2="550" stroke="#1a5dab" stroke-width="2" transform="rotate(345 720 450)" />
+          </g>
+        </g>
+        <circle cx="720" cy="450" r="12" fill="#1a5dab" />
+      </g>
+    </svg>
+  </div>
+  <div id="typing-bg-text" class="slogan"></div>
+  <div class="center-container">
+    <form class="glass-card" id="loginForm" novalidate autocomplete="on">
+      <div class="logo"><span>S</span></div>
+  <h1>SentiLytics Login</h1>
+      <div class="input-box">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" placeholder="Email address" required aria-required="true" autocomplete="email" />
+        <div class="error-message" id="emailError">Please enter a valid email address.</div>
+      </div>
+      <div class="input-box">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Password" required aria-required="true" minlength="6" autocomplete="current-password" />
+        <div class="error-message" id="passwordError">Password must be at least 6 characters.</div>
+      </div>
+      <div class="options">
+        <label for="remember">
+          <input type="checkbox" id="remember" name="remember" /> Remember me
+        </label>
+  <a href="../frontend/codeblodd_FORGOTPASS.html" tabindex="0">Forgot Password?</a>
+      </div>
+      <button type="submit" class="btn">Login</button>
+      <p>Don’t have an account? <a href="../frontend/codeblood_SIGNUP.html" tabindex="0">Sign up</a></p>
+    </form>
+  </div>
+  <style>
+    /* Chakra rotation animation */
+    #chakra-group {
+      animation: chakra-rotate 4s linear infinite;
+    }
+    @keyframes chakra-rotate {
+      100% { transform: rotate(360deg); }
+    }
+    .fluid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .center-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 11;
+      pointer-events: none;
+      transition: margin-top 0.8s cubic-bezier(.77,0,.18,1);
+    }
+    .center-container.with-slogan-gap {
+      margin-top: 50px;
+    }
+    .glass-card {
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+      transition: opacity 0.7s 0.1s, transform 0.7s 0.1s;
+      z-index: 12;
+      pointer-events: auto;
+    }
+    .glass-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .slogan {
+      position: fixed;
+      top: 40vh;
+      left: 0;
+      width: 100vw;
+      text-align: center;
+      font-size: 2.2rem;
+      font-family: 'Times New Roman', Times, serif;
+      color: rgb(228, 255, 55);
+      letter-spacing: 5px;
+      z-index: 10;
+      pointer-events: none;
+      user-select: none;
+      text-shadow: 0 2px 16px #e0f462, 0 1px 0 rgba(212, 238, 83, 0.133);
+      white-space: pre;
+      opacity: 0;
+      transition: top 0.8s cubic-bezier(.77,0,.18,1), font-size 0.8s, opacity 0.4s, letter-spacing 0.8s;
+    }
+    .slogan.slogan-top {
+      top: 5vh;
+      font-size: 2.8rem;
+      opacity: 1;
+      letter-spacing: 10px;
+    }
+    .slogan.visible {
+      opacity: 1;
+    }
+    @media (max-width: 500px) {
+      .glass-card {
+        padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+        width: 99vw;
+      }
+    }
+  </style>
+</body>
+<script>
+// Typing effect for slogan, then animate to top and show login
+document.addEventListener('DOMContentLoaded', function() {
+  const typingText = "INSIGHTS THAT SPEAK";
+  const typingElem = document.getElementById('typing-bg-text');
+  const loginForm = document.getElementById('loginForm');
+  const centerContainer = document.querySelector('.center-container');
+  let typingIdx = 0;
+  loginForm.classList.remove('visible');
+  typingElem.classList.remove('slogan-top', 'visible');
+  if(centerContainer) centerContainer.classList.remove('with-slogan-gap');
+  function typeText() {
+    if (typingIdx === 0) {
+      typingElem.classList.add('visible');
+      if(centerContainer) centerContainer.classList.remove('with-slogan-gap');
+    }
+    if (typingIdx <= typingText.length) {
+      typingElem.textContent = typingText.slice(0, typingIdx);
+      typingIdx++;
+      setTimeout(typeText, 80);
+    } else {
+      setTimeout(() => {
+        typingElem.classList.add('slogan-top');
+        loginForm.classList.add('visible');
+        if(centerContainer) centerContainer.classList.add('with-slogan-gap');
+      }, 400);
+    }
+  }
+  typeText();
+});
+// ...existing code...
+    const fluidPath = document.getElementById('fluidPath');
+    let baseY = 600;
+    let baseQ = 500;
+    let baseT = 600;
+    document.addEventListener('mousemove', function(e) {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      const q = baseQ + Math.round((x - 0.5) * 300);
+      const t = baseT + Math.round((y - 0.5) * 200);
+      fluidPath.setAttribute('d', `M0,600 Q360,${q} 720,${t} T1440,600 V900 H0Z`);
+    });
+
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    form.addEventListener('submit', function(e) {
+
+      let valid = true;
+      if (!email.value || !/^\S+@\S+\.\S+$/.test(email.value)) {
+        emailError.style.display = 'block';
+        valid = false;
+      } else {
+        emailError.style.display = 'none';
+      }
+      if (!password.value || password.value.length < 6) {
+        passwordError.style.display = 'block';
+        valid = false;
+      } else {
+        passwordError.style.display = 'none';
+      }
+      // Show alert for demo when login is clicked and form is valid
+      if (valid) {
+        e.preventDefault();
+        const rememberChecked = document.getElementById('remember').checked;
+        alert('Login button clicked!\nRemember me: ' + (rememberChecked ? 'Yes' : 'No'));
+      } else {
+        e.preventDefault();
+      }
+    });
+
+    // Make the Remember Me checkbox interactive (show a message when toggled)
+    const rememberCheckbox = document.getElementById('remember');
+    rememberCheckbox.addEventListener('change', function() {
+      if (this.checked) {
+        console.log('Remember me checked');
+      } else {
+        console.log('Remember me unchecked');
+      }
+    });
+
+    email.addEventListener('input', () => emailError.style.display = 'none');
+    password.addEventListener('input', () => passwordError.style.display = 'none');
+  </script>
+</body>
+</html>

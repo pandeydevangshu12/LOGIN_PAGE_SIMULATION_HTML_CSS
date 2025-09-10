@@ -1,0 +1,339 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forgot Password — Example</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#6ee7b7;--muted:#94a3b8;--danger:#fb7185;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,#061126 0%, #0b1724 100%);display:flex;align-items:center;justify-content:center;padding:32px}/* Container */
+.wrap{width:100%;max-width:980px;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+@media (max-width:880px){.wrap{grid-template-columns:1fr;max-width:420px}}
+
+/* Left marketing */
+.hero{color:var(--muted);padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#04202a;font-weight:700}
+h1{color:#eaf6f1;margin:0 0 8px;font-size:20px}
+p.lead{margin:0 0 14px;color:var(--muted);line-height:1.45}
+ul.features{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+ul.features li{display:flex;gap:12px;align-items:flex-start}
+.feature-dot{width:8px;height:8px;border-radius:3px;background:var(--accent);margin-top:6px}
+
+/* Card */
+.card{background:var(--card);padding:28px;border-radius:14px;color:#e6eef8;box-shadow:0 8px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.form-title{font-size:18px;margin:0 0 6px}
+.form-desc{margin:0 0 18px;color:var(--muted);font-size:14px}
+.field{display:flex;flex-direction:column;margin-bottom:14px}
+label{font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text], input[type=password], input[type=email], input[type=number] {background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px 14px;border-radius:10px;color:inherit;font-size:15px;outline:none}
+input:focus{border-color:rgba(102,126,234,0.9);box-shadow:0 4px 18px rgba(16,24,40,0.5)}
+.small{font-size:13px;color:var(--muted)}
+
+.actions{display:flex;gap:10px;align-items:center;margin-top:8px}
+.btn{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#04202a;font-weight:600;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+
+.helper{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* OTP grid */
+.otp-row{display:flex;gap:8px}
+.otp{width:56px;text-align:center;font-size:18px;padding:12px;border-radius:8px}
+
+/* password strength */
+.pw-meter{height:8px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;margin-top:8px}
+.pw-meter > i{display:block;height:100%;width:0%;transition:width 300ms ease}
+.pw-strength-text{font-size:13px;margin-top:6px}
+
+/* success */
+.success{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tick{width:68px;height:68px;border-radius:999px;background:linear-gradient(135deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:28px;color:#04202a}
+
+/* subtle transitions */
+.fade{transition:opacity 240ms ease,transform 240ms ease}
+.hidden{opacity:0;transform:translateY(8px);pointer-events:none;height:0;margin:0;padding:0}
+
+footer{margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+
+/* accessibility focus ring for keyboard users */
+:focus{outline:2px solid rgba(99,102,241,0.12);outline-offset:2px}
+
+/* small helpers */
+.row{display:flex;gap:8px;align-items:center}
+.muted{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <aside class="hero" aria-hidden="false">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:600;color:#eaf6f1">Sentilytics</div>
+          <div style="font-size:13px;color:var(--muted)">Security-first account recovery</div>
+        </div>
+      </div><h1>Don't worry — we'll get you back in</h1>
+  <p class="lead">Follow the secure flow to reset your password. The UI below is frontend-only and simulates the typical steps: send code, verify, and set a new password.</p>
+
+  <ul class="features">
+    <li><div class="feature-dot"></div><div><strong>Password strength meter</strong><div class="muted">Shows live strength as you type</div></div></li>
+    <li><div class="feature-dot"></div><div><strong>OTP-friendly</strong><div class="muted">Optimized for keyboard and screen readers</div></div></li>
+    <li><div class="feature-dot"></div><div><strong>Accessible</strong><div class="muted">Aria attributes and focus management</div></div></li>
+  </ul>
+
+  <footer>Remember to hook the real email/OTP APIs where marked in the code.</footer>
+</aside>
+
+<section class="card" aria-labelledby="title">
+  <h2 id="title" class="form-title">Reset your password</h2>
+  <p class="form-desc">Enter the email associated with your account and we'll send a 6-digit code.</p>
+
+  <!-- State: Enter Email -->
+  <form id="email-form" class="fade" autocomplete="off">
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" required aria-required="true">
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit">Send code</button>
+  <button type="button" class="btn secondary" id="back-to-login">Back to login</button>
+    </div>
+    <div class="helper" id="email-help"></div>
+  </form>
+
+  <!-- State: Enter OTP -->
+  <form id="otp-form" class="fade hidden" autocomplete="off">
+    <div class="field">
+      <label for="otp-1">Enter the 6-digit code</label>
+      <div class="otp-row" role="group" aria-label="One time password">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" id="otp-1" class="otp" aria-label="Digit 1">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" id="otp-2" class="otp" aria-label="Digit 2">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" id="otp-3" class="otp" aria-label="Digit 3">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" id="otp-4" class="otp" aria-label="Digit 4">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" id="otp-5" class="otp" aria-label="Digit 5">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" id="otp-6" class="otp" aria-label="Digit 6">
+      </div>
+    </div>
+    <div class="row small">
+      <div class="muted">Didn't receive it?</div>
+      <button class="btn secondary" id="resend-otp" type="button">Resend</button>
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit">Verify</button>
+      <button class="btn secondary" id="otp-back" type="button">Change email</button>
+    </div>
+    <div class="helper" id="otp-help"></div>
+  </form>
+
+  <!-- State: Reset Password -->
+  <form id="reset-form" class="fade hidden" autocomplete="new-password">
+    <div class="field">
+      <label for="new-password">New password</label>
+      <input id="new-password" name="new-password" type="password" placeholder="At least 8 characters" aria-describedby="pw-desc" required>
+      <div id="pw-desc" class="small muted">Use 8+ characters, mix letters & numbers.</div>
+
+      <div class="pw-meter" aria-hidden="true"><i id="pw-bar"></i></div>
+      <div class="pw-strength-text muted" id="pw-text">Strength: —</div>
+    </div>
+
+    <div class="field">
+      <label for="confirm-password">Confirm password</label>
+      <input id="confirm-password" name="confirm-password" type="password" placeholder="Repeat new password" required>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">Save new password</button>
+      <button class="btn secondary" id="reset-back" type="button">Back</button>
+    </div>
+    <div class="helper" id="reset-help"></div>
+  </form>
+
+  <!-- State: Success -->
+  <div id="success" class="fade hidden success" role="status" aria-live="polite">
+    <div class="tick">✓</div>
+    <div style="font-weight:600">Password updated</div>
+    <div class="muted">You can now sign in with your new password.</div>
+    <div class="actions"><button class="btn" id="go-login">Go to login</button></div>
+  </div>
+
+</section>
+
+  </div>  <script>
+    // Frontend-only behavior. No backend calls.
+    // To connect a real backend: replace simulateSendCode / simulateVerifyOtp / simulateSavePassword
+
+    const emailForm = document.getElementById('email-form');
+    const otpForm = document.getElementById('otp-form');
+    const resetForm = document.getElementById('reset-form');
+    const success = document.getElementById('success');
+
+    const emailHelp = document.getElementById('email-help');
+    const otpHelp = document.getElementById('otp-help');
+    const resetHelp = document.getElementById('reset-help');
+
+    const inputsOtp = Array.from(document.querySelectorAll('.otp'));
+
+    let simulation = {
+      code: null,
+      email: null
+    };
+
+    // Utilities
+    function show(el){ el.classList.remove('hidden'); el.style.opacity = 1; el.style.transform = 'none'; }
+    function hide(el){ el.classList.add('hidden'); }
+    function focusFirst(el){ const f = el.querySelector('input,button,textarea,select'); if(f) f.focus(); }
+
+    // Simple email validation
+    function validEmail(e){ return /\S+@\S+\.\S+/.test(e); }
+
+    // Simulate sending code (replace with real API call)
+    function simulateSendCode(email){
+      simulation.email = email;
+      simulation.code = String(Math.floor(100000 + Math.random() * 900000));
+      console.log('[SIM] sending code', simulation.code, 'to', email);
+      return new Promise(resolve => setTimeout(() => resolve({ok:true}), 700));
+    }
+
+    // Simulate verifying OTP
+    function simulateVerifyOtp(otp){
+      return new Promise((resolve) => setTimeout(() => {
+        resolve({ok: otp === simulation.code});
+      }, 400));
+    }
+
+    // Simulate save password
+    function simulateSavePassword(){
+      return new Promise(resolve => setTimeout(() => resolve({ok:true}), 600));
+    }
+
+    // EMAIL FORM
+    emailForm.addEventListener('submit', async (e) =>{
+      e.preventDefault();
+      emailHelp.textContent = '';
+      const email = document.getElementById('email').value.trim();
+      if(!validEmail(email)){ emailHelp.textContent = 'Please enter a valid email address.'; return; }
+      const btn = emailForm.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+
+      try{
+        const res = await simulateSendCode(email);
+        if(res.ok){
+          emailHelp.textContent = 'Code sent — check your email (simulation).';
+          // show otp form
+          hide(emailForm); show(otpForm); focusFirst(otpForm);
+        } else {
+          emailHelp.textContent = 'Failed to send code. Try again.';
+        }
+      }catch(err){ emailHelp.textContent = 'Network error.' }
+      btn.disabled = false; btn.textContent = 'Send code';
+    });
+
+    // Back to login (stub)
+    document.getElementById('back-to-login').addEventListener('click', ()=>{
+      window.location.href = 'codeblood_LOGIN.html';
+    });
+
+    // OTP behavior: auto-focus next and allow backspace
+    inputsOtp.forEach((input, idx)=>{
+      input.addEventListener('input', (e)=>{
+        const v = input.value.replace(/[^0-9]/g,'');
+        input.value = v;
+        if(v && idx < inputsOtp.length -1) inputsOtp[idx+1].focus();
+      });
+      input.addEventListener('keydown', (e)=>{
+        if(e.key === 'Backspace' && !input.value && idx>0){ inputsOtp[idx-1].focus(); }
+        if(e.key === 'ArrowLeft' && idx>0) inputsOtp[idx-1].focus();
+        if(e.key === 'ArrowRight' && idx < inputsOtp.length-1) inputsOtp[idx+1].focus();
+      });
+    });
+
+    document.getElementById('resend-otp').addEventListener('click', async ()=>{
+      otpHelp.textContent = '';
+      const btn = document.getElementById('resend-otp'); btn.disabled = true; btn.textContent = 'Resending…';
+      await simulateSendCode(simulation.email || 'you@example.com');
+      otpHelp.textContent = 'New code sent (simulation).';
+      btn.disabled = false; btn.textContent = 'Resend';
+    });
+
+    document.getElementById('otp-back').addEventListener('click', ()=>{ hide(otpForm); show(emailForm); focusFirst(emailForm); });
+
+    // OTP FORM submit
+    otpForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      otpHelp.textContent = '';
+      const otp = inputsOtp.map(i=>i.value).join('');
+      if(otp.length < 6){ otpHelp.textContent = 'Enter the complete 6-digit code.'; return; }
+      const btn = otpForm.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Verifying…';
+      const res = await simulateVerifyOtp(otp);
+      if(res.ok){ hide(otpForm); show(resetForm); focusFirst(resetForm); }
+      else{ otpHelp.textContent = 'Incorrect code. Try again.'; }
+      btn.disabled = false; btn.textContent = 'Verify';
+    });
+
+    // PASSWORD STRENGTH
+    const pw = document.getElementById('new-password');
+    const pwBar = document.getElementById('pw-bar');
+    const pwText = document.getElementById('pw-text');
+
+    function passwordStrength(s){
+      // naive scoring: length + variety
+      let score = 0;
+      if(s.length >= 8) score += 2;
+      if(/[a-z]/.test(s)) score += 1;
+      if(/[A-Z]/.test(s)) score += 1;
+      if(/[0-9]/.test(s)) score += 1;
+      if(/[^A-Za-z0-9]/.test(s)) score += 1;
+      return Math.min(score,5);
+    }
+
+    function updatePwUI(){
+      const s = pw.value;
+      const sc = passwordStrength(s);
+      const pct = (sc/5)*100;
+      pwBar.style.width = pct + '%';
+      let label = 'Very weak';
+      if(sc >= 4) label = 'Strong';
+      else if(sc === 3) label = 'Medium';
+      else if(sc === 2) label = 'Weak';
+      pwText.textContent = 'Strength: ${label}';
+      // color interpolation (simple)
+      if(sc <=1) pwBar.style.background = 'linear-gradient(90deg,#fb7185,#f97316)';
+      else if(sc <=3) pwBar.style.background = 'linear-gradient(90deg,#f97316,#f59e0b)';
+      else pwBar.style.background = 'linear-gradient(90deg,#34d399,#10b981)';
+    }
+    pw.addEventListener('input', updatePwUI);
+
+    // RESET FORM
+    document.getElementById('reset-back').addEventListener('click', ()=>{ hide(resetForm); show(otpForm); focusFirst(otpForm); });
+
+    resetForm.addEventListener('submit', async (e)=>{
+      e.preventDefault(); resetHelp.textContent = '';
+      const np = document.getElementById('new-password').value;
+      const cp = document.getElementById('confirm-password').value;
+      if(np.length < 8){ resetHelp.textContent = 'Password must be at least 8 characters.'; return; }
+      if(np !== cp){ resetHelp.textContent = 'Passwords do not match.'; return; }
+      const btn = resetForm.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
+      const res = await simulateSavePassword();
+      if(res.ok){ hide(resetForm); show(success); focusFirst(success); }
+      else resetHelp.textContent = 'Failed to update password.';
+      btn.disabled = false; btn.textContent = 'Save new password';
+    });
+
+    // Final go login
+    document.getElementById('go-login').addEventListener('click', ()=>{
+      window.location.href = 'codeblood_LOGIN.html';
+    });
+
+    // initial focus
+    focusFirst(emailForm);
+
+    // Accessibility: press Enter on any OTP input when all filled triggers submit
+    inputsOtp.forEach(i=> i.addEventListener('keyup', (e)=>{ if(e.key === 'Enter'){ otpForm.dispatchEvent(new Event('submit',{cancelable:true})) } }));
+
+  </script></body>
+</html>
